@@ -4,9 +4,9 @@ const Card = ({ children, className = '', hover = false, active = false, ...prop
   return (
     <div
       className={`
-        bg-surface border rounded-xl transition-all duration-150
-        ${hover ? 'hover:border-border-active hover:bg-elevated cursor-pointer' : ''}
-        ${active ? 'border-border-active bg-elevated' : 'border-border'}
+        premium-card rounded-2xl transition-all duration-300 ease-out
+        ${hover ? 'hover-lift hover:border-border-active cursor-pointer' : ''}
+        ${active ? 'border-border-active bg-hover shadow-glow' : ''}
         ${className}
       `}
       {...props}
@@ -17,11 +17,11 @@ const Card = ({ children, className = '', hover = false, active = false, ...prop
 };
 
 export const CardHeader = ({ children, className = '' }) => (
-  <div className={`px-5 py-4 border-b border-border ${className}`}>{children}</div>
+  <div className={`px-6 py-5 border-b border-border ${className}`}>{children}</div>
 );
 
 export const CardBody = ({ children, className = '' }) => (
-  <div className={`px-5 py-4 ${className}`}>{children}</div>
+  <div className={`px-6 py-5 ${className}`}>{children}</div>
 );
 
 export default Card;

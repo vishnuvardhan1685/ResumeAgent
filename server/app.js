@@ -23,6 +23,15 @@ app.use(helmet());
 app.use(morgan('combined'));
 app.use(logger);
 
+// Health check route
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'Server is running',
+        timestamp: new Date().toISOString()
+    });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/agent', agentRoutes);

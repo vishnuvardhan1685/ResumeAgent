@@ -1,0 +1,66 @@
+services:
+
+  # ─── Postgres + pgvector ─────────────────────────────────────────
+  postgres:
+    image: ankane/pgvector:latest        # postgres image with pgvector precompiled
+    container_name: agenthire-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: resumeagent
+    ports:
+      - "5432:5432"                      # host:container — remove in prod, keep for local psql access
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d resumeagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - agenthire-net
+
+  # ─── MongoDB ──────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: agenthire-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - agenthire-net
+
+  # ─── Redis ────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: agenthire-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - agenthire-net
+
+networks:
+  agenthire-net:
+    driver: bridge
+
+volumes:
+  pgdata:
+  mongodata:
+  redisdata:

@@ -52,26 +52,29 @@ const Topbar = () => {
     : 'U';
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between px-6 border-b h-14 border-border bg-surface/80 backdrop-blur-sm shrink-0">
-      <h1 className="text-base font-semibold text-text-primary">Resume Intelligence</h1>
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-5 md:px-8 border-b h-20 border-border bg-surface/70 backdrop-blur-xl shrink-0">
+      <div className="hidden lg:block shrink-0">
+        <p className="text-sm font-semibold text-text-primary">Resume Intelligence</p>
+        <p className="mt-0.5 text-xs text-text-muted">AI workspace for hiring signal</p>
+      </div>
 
       {/* Search */}
-      <div className="relative w-72">
-        <Search size={14} className="absolute -translate-y-1/2 pointer-events-none left-3 top-1/2 text-text-muted" />
+      <div className="relative max-w-xl flex-1">
+        <Search size={18} className="absolute -translate-y-1/2 pointer-events-none left-4 top-1/2 text-text-muted" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          className="w-full h-8 pl-8 pr-3 text-sm transition-colors border rounded-lg bg-elevated border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
+          className="w-full h-12 pl-12 pr-4 text-sm transition-all duration-300 border rounded-2xl bg-white/[0.045] border-border text-text-primary placeholder:text-text-muted shadow-soft focus:outline-none focus:border-border-active focus:ring-4 focus:ring-accent/10"
         />
       </div>
 
       {/* Right actions */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         {/* Notifications — static for now */}
-        <button className="relative flex items-center justify-center w-8 h-8 transition-colors rounded-lg text-text-secondary hover:text-text-primary hover:bg-elevated">
-          <Bell size={16} />
+        <button className="relative flex items-center justify-center w-11 h-11 transition-all duration-300 ease-out border rounded-2xl text-text-secondary border-border bg-white/[0.035] hover:text-text-primary hover:bg-hover hover:-translate-y-0.5">
+          <Bell size={18} />
           {/* Uncomment when notification system is ready:
           <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent" />
           */}
@@ -81,19 +84,19 @@ const Topbar = () => {
         <div className="relative" ref={historyRef}>
           <button
             onClick={() => setHistoryOpen(!historyOpen)}
-            className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors
-              ${historyOpen ? 'bg-elevated text-text-primary' : 'text-text-secondary hover:text-text-primary hover:bg-elevated'}`}
+            className={`w-11 h-11 flex items-center justify-center rounded-2xl border transition-all duration-300 ease-out
+              ${historyOpen ? 'bg-hover text-text-primary border-border-active shadow-glow' : 'text-text-secondary border-border bg-white/[0.035] hover:text-text-primary hover:bg-hover hover:-translate-y-0.5'}`}
           >
-            <Clock size={16} />
+            <Clock size={18} />
           </button>
 
           {historyOpen && (
-            <div className="absolute right-0 z-50 py-2 border shadow-xl top-10 w-72 bg-elevated border-border rounded-xl animate-fade-in">
+            <div className="absolute right-0 z-50 py-2 border shadow-premium top-14 w-80 glass-panel rounded-2xl animate-fade-in">
               <p className="px-4 py-2 font-mono tracking-widest uppercase text-2xs text-text-muted">
                 Recent Activity
               </p>
               {RECENT_ITEMS.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 px-4 py-2.5 hover:bg-hover transition-colors cursor-default">
+                <div key={i} className="flex items-start gap-3 px-4 py-3 hover:bg-hover transition-colors cursor-default">
                   <div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
                   <div>
                     <p className="text-xs text-text-primary">{item.label}</p>
@@ -114,21 +117,21 @@ const Topbar = () => {
         <div className="relative" ref={profileRef}>
           <button
             onClick={() => setProfileOpen(!profileOpen)}
-            className={`flex items-center gap-2 h-8 pl-1 pr-2 rounded-lg transition-colors
-              ${profileOpen ? 'bg-elevated' : 'hover:bg-elevated'}`}
+            className={`flex items-center gap-2 h-11 pl-1.5 pr-3 rounded-2xl border transition-all duration-300 ease-out
+              ${profileOpen ? 'bg-hover border-border-active shadow-glow' : 'border-border bg-white/[0.035] hover:bg-hover hover:-translate-y-0.5'}`}
           >
             {user?.avatar ? (
-              <img src={user.avatar} alt={user.name} className="w-6 h-6 rounded-full" />
+              <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full ring-2 ring-white/10" />
             ) : (
-              <div className="flex items-center justify-center w-6 h-6 font-bold border rounded-full bg-accent/20 border-accent/30 text-2xs text-accent">
+              <div className="flex items-center justify-center w-8 h-8 font-bold border rounded-full bg-primary border-white/10 text-2xs text-white">
                 {initials}
               </div>
             )}
-            <ChevronDown size={12} className={`text-text-muted transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown size={14} className={`text-text-muted transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 z-50 py-2 border shadow-xl top-10 w-52 bg-elevated border-border rounded-xl animate-fade-in">
+            <div className="absolute right-0 z-50 py-2 border shadow-premium top-14 w-60 glass-panel rounded-2xl animate-fade-in">
               {/* User info */}
               <div className="px-4 py-3 border-b border-border">
                 <p className="text-sm font-medium truncate text-text-primary">{user?.name ?? 'User'}</p>

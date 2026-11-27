@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import ResumeUpload from '../components/resume/ResumeUpload';
 import ResumeList from '../components/resume/ResumeList';
-import useResumeStore from '../store/resumeStore';
 import useJobStore from '../store/jobStore';
 import { useNavigate } from 'react-router-dom';
 
@@ -21,11 +20,11 @@ const ResumesPage = () => {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="mx-auto max-w-7xl space-y-10 animate-fade-in">
       {/* Page header */}
       <div>
-        <h1 className="text-xl font-bold text-text-primary">Resume Repository</h1>
-        <p className="mt-1 text-sm text-text-secondary">
+        <h1 className="text-3xl font-bold text-text-primary">Resume Repository</h1>
+        <p className="mt-2 max-w-2xl text-base text-text-secondary">
           Upload, parse, and manage resumes for matching analysis.
         </p>
       </div>

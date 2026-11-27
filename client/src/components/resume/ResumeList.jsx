@@ -1,18 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Filter, ArrowUpDown } from 'lucide-react';
+import { Filter, ArrowUpDown, FileCheck2, Clock3, Layers3, FileText } from 'lucide-react';
 import ResumeCard from './ResumeCard';
 import EmptyState from '../ui/EmptyState';
 import Spinner from '../ui/Spinner';
 import Button from '../ui/Button';
-import { FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { listResumes } from '../../api/resumes.api';
 import useResumeStore from '../../store/resumeStore';
 
-const StatTile = ({ label, value }) => (
-  <div className="bg-surface border border-border rounded-xl p-4 flex-1 min-w-0">
-    <p className="text-2xs font-mono uppercase tracking-widest text-text-muted mb-2">{label}</p>
-    <p className="text-3xl font-bold text-text-primary">{value}</p>
+const StatTile = ({ icon: Icon, label, value, subtitle }) => (
+  <div className="premium-card rounded-2xl p-5 flex-1 min-w-0 hover-lift">
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white/[0.045] text-accent">
+        <Icon size={18} />
+      </div>
+      <span className="rounded-full border border-border bg-white/[0.035] px-2 py-1 text-xs text-text-muted">Live</span>
+    </div>
+    <p className="text-xs font-mono uppercase tracking-widest text-text-muted mb-2">{label}</p>
+    <p className="text-4xl font-bold text-text-primary">{value}</p>
+    <p className="mt-2 text-xs text-text-secondary">{subtitle}</p>
   </div>
 );
 
@@ -58,16 +64,16 @@ const ResumeList = () => {
   }
 
   return (
-    <div>
+    <div className="animate-fade-in">
       {/* Repository header + stats */}
-      <div className="flex items-start justify-between mb-5">
+      <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-text-primary">Repository Overview</h2>
-          <p className="text-sm text-text-secondary mt-0.5">
+          <h2 className="text-3xl font-bold text-text-primary">Repository Overview</h2>
+          <p className="text-base text-text-secondary mt-2">
             Manage and analyze your candidate resumes.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Button size="sm" variant="secondary" icon={<Filter size={13} />}>
             Filter
           </Button>
@@ -83,10 +89,10 @@ const ResumeList = () => {
       </div>
 
       {/* Stats row */}
-      <div className="flex gap-3 mb-6">
-        <StatTile label="Total Resumes" value={total} />
-        <StatTile label="Analyzed" value={analyzed} />
-        <StatTile label="Pending" value={pending} />
+      <div className="grid gap-4 mb-8 md:grid-cols-3">
+        <StatTile icon={Layers3} label="Total Resumes" value={total} subtitle="Documents in your repository" />
+        <StatTile icon={FileCheck2} label="Analyzed" value={analyzed} subtitle="Parsed with skill intelligence" />
+        <StatTile icon={Clock3} label="Pending" value={pending} subtitle="Waiting for extraction or review" />
       </div>
 
       {/* Grid */}
@@ -98,11 +104,11 @@ const ResumeList = () => {
         />
       ) : (
         <>
-          <div className="flex items-center gap-2 mb-4">
-            <span className="w-2 h-2 rounded-full bg-accent" />
-            <h3 className="text-sm font-semibold text-text-primary">Recent Uploads</h3>
+          <div className="flex items-center gap-3 mb-5">
+            <span className="w-2.5 h-2.5 rounded-full bg-accent shadow-glow" />
+            <h3 className="text-lg font-bold text-text-primary">Recent Uploads</h3>
           </div>
-          <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {sorted.map((resume) => (
               <ResumeCard
                 key={resume._id}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileText, Briefcase, Compass, Plus, ArrowRight } from 'lucide-react';
+import { FileText, Briefcase, Compass, Plus, ArrowRight, TrendingUp, Sparkles, Target } from 'lucide-react';
 import useAuthStore from '../store/authStore';
 import useResumeStore from '../store/resumeStore';
 import useJobStore from '../store/jobStore';
@@ -11,16 +11,16 @@ const QuickCard = ({ icon: Icon, title, description, action, to, accent = false 
   return (
     <div
       onClick={() => navigate(to)}
-      className={`bg-surface border rounded-xl p-5 cursor-pointer hover:border-border-active transition-all duration-150 group
-        ${accent ? 'border-accent/30 bg-accent/5' : 'border-border'}`}
+      className={`premium-card rounded-2xl p-6 cursor-pointer hover-lift group
+        ${accent ? 'gradient-border bg-accent/5' : ''}`}
     >
-      <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-4
-        ${accent ? 'bg-accent/20' : 'bg-elevated border border-border'}`}>
-        <Icon size={18} className={accent ? 'text-accent' : 'text-text-muted'} />
+      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-soft
+        ${accent ? 'bg-primary text-white' : 'bg-white/[0.055] border border-border text-text-secondary'}`}>
+        <Icon size={21} />
       </div>
-      <p className="text-sm font-semibold text-text-primary mb-1">{title}</p>
-      <p className="text-xs text-text-secondary leading-relaxed">{description}</p>
-      <div className="flex items-center gap-1 mt-4 text-xs text-accent opacity-0 group-hover:opacity-100 transition-opacity">
+      <p className="text-base font-bold text-text-primary mb-2">{title}</p>
+      <p className="text-sm text-text-secondary leading-relaxed">{description}</p>
+      <div className="flex items-center gap-1.5 mt-5 text-sm font-medium text-accent opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
         {action}
         <ArrowRight size={12} />
       </div>
@@ -28,10 +28,22 @@ const QuickCard = ({ icon: Icon, title, description, action, to, accent = false 
   );
 };
 
-const StatBadge = ({ label, value }) => (
-  <div className="bg-surface border border-border rounded-xl p-4 text-center">
-    <p className="text-2xl font-bold text-text-primary">{value}</p>
-    <p className="text-2xs font-mono uppercase tracking-widest text-text-muted mt-1">{label}</p>
+const StatBadge = ({ icon: Icon, title, value, trend, subtitle }) => (
+  <div className="premium-card rounded-2xl p-5 hover-lift">
+    <div className="flex items-start justify-between gap-4">
+      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.055] border border-border text-accent">
+        <Icon size={20} />
+      </div>
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+        <TrendingUp size={12} />
+        {trend}
+      </span>
+    </div>
+    <div className="mt-5">
+      <p className="text-sm font-medium text-text-secondary">{title}</p>
+      <p className="mt-2 text-4xl font-bold text-text-primary">{value}</p>
+      <p className="mt-2 text-xs text-text-muted">{subtitle}</p>
+    </div>
   </div>
 );
 
@@ -49,28 +61,42 @@ const DashboardPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
+    <div className="max-w-6xl mx-auto space-y-10 animate-fade-in">
       {/* Welcome */}
-      <div>
-        <h1 className="text-2xl font-bold text-text-primary">
-          {greeting()}{user?.name ? `, ${user.name.split(' ')[0]}` : ''}.
-        </h1>
-        <p className="text-sm text-text-secondary mt-1">
-          Here's your resume intelligence dashboard.
-        </p>
+      <div className="flex items-end justify-between gap-8">
+        <div>
+          <h1 className="text-3xl font-bold text-text-primary">
+            {greeting()}{user?.name ? `, ${user.name.split(' ')[0]}` : ''}.
+          </h1>
+          <p className="text-base text-text-secondary mt-2">
+            Your AI command center for resume analysis, job matching, and opportunity discovery.
+          </p>
+        </div>
+        <div className="hidden rounded-2xl border border-border bg-white/[0.035] px-4 py-3 text-right md:block">
+          <p className="text-xs font-mono uppercase tracking-widest text-text-muted">Workspace</p>
+          <p className="mt-1 text-sm font-semibold text-text-primary">AgenticAI Platform</p>
+        </div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <StatBadge label="Resumes" value={resumes.length} />
-        <StatBadge label="Job Profiles" value={jobs.length} />
-        <StatBadge label="Last Score" value={matchResult ? `${Math.round(matchResult.overall_score)}%` : '—'} />
+      <div className="grid gap-4 md:grid-cols-3">
+        <StatBadge icon={FileText} title="Resumes" value={resumes.length} trend="Ready" subtitle="Ready for parsing and matching" />
+        <StatBadge icon={Briefcase} title="Job Profiles" value={jobs.length} trend="Saved" subtitle="Saved role targets in your workspace" />
+        <StatBadge icon={Target} title="Last Score" value={matchResult ? `${Math.round(matchResult.overall_score)}%` : '—'} trend="Live" subtitle="Latest match intelligence result" />
       </div>
 
       {/* Quick actions */}
       <div>
-        <h2 className="text-sm font-semibold text-text-primary mb-4">Quick actions</h2>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="mb-5 flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-glow">
+            <Sparkles size={17} />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-text-primary">Quick actions</h2>
+            <p className="text-sm text-text-secondary">Move from source material to AI insight in a few clicks.</p>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
           <QuickCard
             icon={Plus}
             title="Run new analysis"

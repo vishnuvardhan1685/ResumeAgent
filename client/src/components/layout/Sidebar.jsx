@@ -23,17 +23,24 @@ const NavItem = ({ to, icon: Icon, label }) => (
   <NavLink
     to={to}
     className={({ isActive }) =>
-      `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-100 mb-0.5 group border
+      `relative flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm transition-all duration-300 ease-out mb-1 group border overflow-hidden
       ${isActive
-        ? 'bg-accent/15 text-text-primary border-accent/20'
-        : 'text-text-secondary hover:bg-elevated hover:text-text-primary border-transparent'
+        ? 'bg-primary text-text-primary border-white/10 shadow-glow'
+        : 'text-text-secondary hover:bg-white/[0.055] hover:text-text-primary border-transparent hover:translate-x-1'
       }`
     }
   >
     {({ isActive }) => (
       <>
-        <Icon size={16} className={isActive ? 'text-accent' : 'text-text-muted group-hover:text-text-secondary'} />
-        {label}
+        {isActive && (
+          <span className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-r-full bg-white shadow-[0_0_18px_rgba(255,255,255,.8)]" />
+        )}
+        <span className={`flex h-8 w-8 items-center justify-center rounded-xl transition-all duration-300
+          ${isActive ? 'bg-white/15 text-white' : 'bg-white/[0.035] text-text-muted group-hover:bg-white/[0.07] group-hover:text-text-primary'}`}
+        >
+          <Icon size={16} />
+        </span>
+        <span className="font-medium">{label}</span>
       </>
     )}
   </NavLink>
@@ -44,25 +51,25 @@ const Sidebar = () => {
   const user = useAuthStore((s) => s.user);
 
   return (
-    <aside className="w-[220px] shrink-0 h-screen flex flex-col bg-surface border-r border-border">
+    <aside className="w-[260px] shrink-0 h-screen flex flex-col glass-panel border-r border-border">
       {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-border">
-        <div className="flex items-center justify-center border w-9 h-9 rounded-xl bg-accent/20 border-accent/30">
-          <Bot size={18} className="text-accent" />
+      <div className="flex items-center gap-3 px-5 py-6 border-b border-border">
+        <div className="flex items-center justify-center border w-11 h-11 rounded-2xl bg-primary border-white/10 shadow-glow">
+          <Bot size={20} className="text-white" />
         </div>
         <div>
-          <p className="text-sm font-bold tracking-tight text-text-primary">AgenticAI</p>
-          <p className="font-mono tracking-widest uppercase text-2xs text-text-muted">
+          <p className="text-base font-bold tracking-tight text-text-primary">AgenticAI</p>
+          <p className="font-mono tracking-widest uppercase text-2xs text-text-muted mt-0.5">
             Resume Analysis v2.4
           </p>
         </div>
       </div>
 
       {/* New Analysis CTA */}
-      <div className="px-3 pt-4 pb-2">
+      <div className="px-4 pt-5 pb-3">
         <button
           onClick={() => navigate('/analyze')}
-          className="flex items-center justify-center w-full gap-2 px-4 py-2 text-sm font-medium text-white transition-colors rounded-lg shadow-lg bg-accent hover:bg-accent-hover shadow-accent/20"
+          className="flex items-center justify-center w-full gap-2 px-4 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out rounded-2xl gradient-primary shadow-lg shadow-accent/25 hover:-translate-y-0.5 hover:shadow-glow"
         >
           <Plus size={15} />
           New Analysis
@@ -70,20 +77,20 @@ const Sidebar = () => {
       </div>
 
       {/* Primary nav */}
-      <nav className="flex-1 px-2 py-2 overflow-y-auto">
+      <nav className="flex-1 px-3 py-3 overflow-y-auto">
         {NAV_ITEMS.map((item) => <NavItem key={item.to} {...item} />)}
       </nav>
 
       {/* Bottom: settings + support + user strip */}
-      <div className="px-2 py-2 border-t border-border">
+      <div className="px-3 py-4 border-t border-border">
         {BOTTOM_ITEMS.map((item) => <NavItem key={item.to} {...item} />)}
 
         {user && (
-          <div className="flex items-center gap-3 px-3 py-2.5 mt-1">
+          <div className="flex items-center gap-3 px-3.5 py-3 mt-3 border rounded-2xl border-border bg-white/[0.035]">
             {user.avatar ? (
-              <img src={user.avatar} alt={user.name} className="rounded-full w-7 h-7 shrink-0" />
+              <img src={user.avatar} alt={user.name} className="rounded-full w-9 h-9 shrink-0 ring-2 ring-white/10" />
             ) : (
-              <div className="flex items-center justify-center text-xs font-bold border rounded-full w-7 h-7 bg-accent/20 border-accent/30 text-accent shrink-0">
+              <div className="flex items-center justify-center text-xs font-bold border rounded-full w-9 h-9 bg-accent/20 border-accent/30 text-accent shrink-0">
                 {user.name?.[0]?.toUpperCase() ?? 'U'}
               </div>
             )}
